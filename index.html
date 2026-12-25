@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Roasting Cat</title>
+
+    <style>
+        body {
+            background: #222;
+            color: white;
+            text-align: center;
+            font-family: Arial;
+            padding: 30px;
+        }
+
+        #cat {
+            font-size: 120px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        #cat:hover {
+            transform: scale(1.1);
+        }
+
+        #speech {
+            background: white;
+            color: black;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px auto;
+            max-width: 300px;
+            font-size: 20px;
+        }
+
+        button {
+            background: orange;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🐾 Roasting Cat</h1>
+
+    <div id="cat" onclick="roast()">😼</div>
+
+    <div id="speech">
+        Click me, human. I dare you.
+    </div>
+
+    <button onclick="roast()">Roast Me</button>
+
+    <script>
+        const roasts = [
+            "Your brain is still loading.",
+            "You are the reason instructions exist.",
+            "Even a potato has more potential.",
+            "Your WiFi has more connections than you.",
+            "You have something on your chin... the third one.",
+            "Your life needs a restart button.",
+            "I would explain it, but I left my crayons at home.",
+            "You bring everyone happiness... when you leave.",
+            "Your ideas are on airplane mode.",
+            "Even my litter box has its life together."
+        ];
+
+        function roast() {
+            let random = Math.floor(Math.random() * roasts.length);
+
+            document.getElementById("speech").innerText =
+                roasts[random];
+
+            document.getElementById("cat").innerText = "😹";
+
+            setTimeout(function() {
+                document.getElementById("cat").innerText = "😼";
+            }, 500);
+        }
+    </script>
+
+</body>
+</html>
